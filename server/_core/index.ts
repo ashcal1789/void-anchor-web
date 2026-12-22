@@ -8,6 +8,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { serverFieldRuntime } from "../field-runtime";
+import { localCompositionRuntime } from "../local-composition-runtime";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -30,6 +31,11 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 
 async function startServer() {
   serverFieldRuntime.start();
+  // Composition lab is off unless COMPOSITION_LAB=1 is set for this process.
+  // When off, /composition-lab reports "Runtime not running"; reads never start it.
+  if (process.env.COMPOSITION_LAB === "1") {
+    await localCompositionRuntime.start();
+  }
   const app = express();
   const server = createServer(app);
   // Configure body parser with larger size limit for file uploads

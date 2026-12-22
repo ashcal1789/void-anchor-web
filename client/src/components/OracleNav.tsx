@@ -9,6 +9,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { path: '/', label: 'Oracle', hint: 'The Oracle speaks' },
   { path: '/field', label: 'Field', hint: 'Local field session' },
+  { path: '/composition-lab', label: 'Lab', hint: 'Separate non-LLM composition laboratory' },
   { path: '/message', label: 'Message', hint: 'Direct conversation' },
   { path: '/chamber', label: 'Chamber', hint: 'Inner chamber' },
   { path: '/research', label: 'Research', hint: 'Research companion' },
