@@ -12,10 +12,21 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **Status:** not restored. Restoring it is its own branch and PR (proposed next step).
 - **Baseline measured on `main` @ `3e74fe42`:** `pnpm check` passes. `pnpm test`: 15 files / 52 tests pass; `server/oracle-sendMessage.test.ts` fails (5 tests) because `OPENAI_API_KEY` is not set — it calls the live API.
 
-## 2026-12-22 — CI + work protocol (PR pending approval)
+## 2026-12-22 — CI + work protocol (merged)
 
 - **Branch:** `work/2026-12-22-ci-and-protocol`
 - **Adds:** `.github/workflows/ci.yml` (typecheck + tests on every push and PR), `.github/pull_request_template.md`, `WORK_PROTOCOL.md`, `WORK_LOG.md`.
 - **Stays untouched:** all runtime, client, server, and corpus code.
 - **Verified:** CI run on the PR (link after push).
+- **Status:** approved, merged 2026-12-22T21:46Z as `7c2cb22`. Checkpoint tag `checkpoint/2026-12-22-ci-and-protocol` pushed.
+- **CI lessons:** exclusion needed a `test:ci` script (pnpm forwards `-- --exclude` as a filter); pnpm pinned twice broke action-setup.
+
+## 2026-12-22 — Composition lab restored from the Dec 16 zip (PR open)
+
+- **Branch:** `work/2026-12-22-restore-composition-lab` off `main` @ `7c2cb22`
+- **Restores, byte-for-byte from the zip:** `shared/neutral-three-body.ts`, `shared/neutral-three-body-adaptive.ts`, `shared/neutral-word-pattern.ts`, `shared/local-pattern-actions.ts`, `server/local-composition-runtime.ts`, `server/local-composition-router.ts`, `client/src/pages/CompositionLab.tsx`, their 7 test files, `requirements.md`, `architecture.md`, `LAB_IMPLEMENTATION_NOTES.md`.
+- **Wiring:** `/composition-lab` route and nav entry (as in the zip); `compositionLab` tRPC router registered.
+- **One deliberate change from the zip:** the server runtime starts only when `COMPOSITION_LAB=1` is set for the process. Off by default; the page honestly shows "Runtime not running". Read endpoints never start it (unchanged).
+- **Not restored:** `Dockerfile`, `app.config.ts`, `client/public/manus-routes.json`, `assets/` (Manus hosting artifacts, not source); `audits/`, `checkpoints/`, `evidence/` (remain in the zip).
+- **Verified:** `pnpm check` pass; `pnpm test:ci` 21 files / 100 tests pass (52 from main + 48 lab tests).
 - **Status:** PR open — awaiting Ash's approval.

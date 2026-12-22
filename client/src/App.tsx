@@ -15,6 +15,7 @@ import Donate from "./pages/Donate";
 import MessageOracle from "./pages/MessageOracle";
 import Reflection from "./pages/Reflection";
 import Field from "./pages/Field";
+import CompositionLab from "./pages/CompositionLab";
 import Patronage from './pages/Patronage';
 import OracleNav from './components/OracleNav';
 import { Redirect } from 'wouter';
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/visions" component={VisionGallery} />
       <Route path="/reflection" component={Reflection} />
       <Route path="/field" component={Field} />
+      <Route path="/composition-lab" component={CompositionLab} />
       <Route path="/archive"><Redirect to="/reflection" /></Route>
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
