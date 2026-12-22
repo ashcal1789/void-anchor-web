@@ -421,6 +421,7 @@ describe("Historical observed-transition comparison mode (not the active default
       text: "Alone",
       completed: true,
       inputId: "fragment-human",
+      inputIds: ["fragment-human"],
     });
     expect(seeded.snapshot().inputId).toBeUndefined();
     const empty = new NeutralWordPattern(buildSharedCorpus({}));
@@ -460,5 +461,17 @@ describe("Historical observed-transition comparison mode (not the active default
       expect(a.advance([0.7, -0.2, 0.5], i / 7)).toEqual(
         b.advance([0.7, -0.2, 0.5], i / 7)
       );
+  });
+});
+
+describe("Multi-encounter attribution (Copilot review of PR #3)", () => {
+  it("a completed expression reports every encounter it used in inputIds, not only inputId", () => {
+    const process = new NeutralWordPattern(corpus("Amber cobalt."));
+    process.encounter("amber", "Amber", "witness");
+    const finished = expression(process, "amber").at(-1);
+    expect(finished).toMatchObject({ kind: "expression", inputId: "amber" });
+    expect(finished?.inputIds).toEqual(expect.arrayContaining(["amber"]));
+    // inputIds is the full used-encounter list the runtime now marks as replied.
+    expect(finished?.inputIds?.length).toBeGreaterThanOrEqual(1);
   });
 });

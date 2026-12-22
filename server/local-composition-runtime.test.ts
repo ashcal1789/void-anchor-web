@@ -57,6 +57,12 @@ describe("local composition runtime", () => {
     expect(() => runtime.receiveInput("repeat-input", "fire")).toThrow();
   });
 
+  it("rejects witness ids reserved for local material instead of logging a false encounter (Copilot PR #3)", async () => {
+    const runtime = create(); await runtime.start();
+    expect(() => runtime.receiveInput("local-expression:1", "hello")).toThrow(/collides with existing local material/);
+    expect(runtime.eventsSince().events.some(e => e.kind === "input.received" && e.inputId === "local-expression:1")).toBe(false);
+  });
+
   it("checkpoint replay preserves numerical and lexical continuation", () => {
     const first = create(); first.advanceSteps(5000);
     const checkpoint = first.checkpoint();

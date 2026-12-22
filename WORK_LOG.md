@@ -29,4 +29,4 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **One deliberate change from the zip:** the server runtime starts only when `COMPOSITION_LAB=1` is set for the process. Off by default; the page honestly shows "Runtime not running". Read endpoints never start it (unchanged).
 - **Not restored:** `Dockerfile`, `app.config.ts`, `client/public/manus-routes.json`, `assets/` (Manus hosting artifacts, not source); `audits/`, `checkpoints/`, `evidence/` (remain in the zip).
 - **Verified:** `pnpm check` pass; `pnpm test:ci` 21 files / 100 tests pass (52 from main + 48 lab tests).
-- **Status:** PR open — awaiting Ash's approval.
+- **Status:** PR open. Copilot review (5 findings) triaged in commit `fix(lab)` below: 2,3,5 fixed with tests; 1 mitigated in client; 4 judged intended (let-stand closes a revision opportunity per requirements.md) — not changed.

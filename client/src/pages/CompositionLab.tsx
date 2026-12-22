@@ -51,6 +51,13 @@ export default function CompositionLab() {
     if (!page.data || page.data.runtimeId !== state?.runtimeId) return;
     if (page.data.gap) setGap(true);
     if (!page.data.events.length) return;
+    // After a runtime reset the cursor returns to 0; a response still in flight
+    // for the previous cursor can arrive first. It is a continuation (first
+    // sequence > 1, no gap reported), not a real history loss, so refetch from 0.
+    if (!events.length && after === 0 && page.data.events[0].sequence > 1 && !page.data.gap) {
+      void page.refetch();
+      return;
+    }
     setEvents(previous => {
       const known = new Set(previous.map(event => event.sequence));
       const merged = [...previous, ...page.data.events.filter(event => !known.has(event.sequence))];

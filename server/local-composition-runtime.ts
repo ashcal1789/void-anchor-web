@@ -188,6 +188,12 @@ export class LocalCompositionRuntime {
       if (existing.text !== text) throw new Error("Input identifier already belongs to different text.");
       return structuredClone(existing);
     }
+    // "local-expression:N" identifiers belong to locally published material; a
+    // witness id that collides would be logged as encountered without admitting
+    // its words (the composer returns the existing local receipt instead).
+    if (id.startsWith("local-expression:") || this.composer.encounterStatus(id)) {
+      throw new Error("Input identifier collides with existing local material.");
+    }
     const received: InputStatus = { id, text, receivedAt: this.now(), outcome: "pending" };
     this.inputs.set(id, received);
     this.append("input.received", text, id);
@@ -287,9 +293,12 @@ export class LocalCompositionRuntime {
         if (source) this.append("revision", output.text, undefined, { draftId: source.id, previousRevision: source.revision, revision: this.draft.revision, materialId: returned.id, disposition: "provisional", modelUsed: "none" });
         this.revisionSource = null;
       }
-      if (output.inputId) {
-        const input = this.inputs.get(output.inputId);
-        if (input) {
+      // Every witness input whose words appear in the published expression is
+      // answered, not only the encounter that happened to start it.
+      const repliedIds = new Set(output.inputIds ?? (output.inputId ? [output.inputId] : []));
+      for (const repliedId of Array.from(repliedIds)) {
+        const input = this.inputs.get(repliedId);
+        if (input && input.outcome !== "reply") {
           input.outcome = "reply";
           input.reasonCode = "lexical-continuation-published";
           this.append("input.outcome", undefined, input.id, { outcome: "reply", reasonCode: input.reasonCode });
@@ -299,7 +308,16 @@ export class LocalCompositionRuntime {
     for (const input of Array.from(this.inputs.values())) {
       if (input.outcome === "reply" || input.outcome === "no-reply") continue;
       const encounter = this.composer.encounterStatus(input.id);
-      if (!encounter || encounter.reasonCode === "technical-capacity-release") continue;
+      if (!encounter) {
+        // The composer evicted this encounter at its technical capacity; report
+        // that release instead of leaving the input pending with a stale reason.
+        if (input.reasonCode !== "technical-capacity-release") {
+          input.outcome = "no-reply";
+          input.reasonCode = "technical-capacity-release";
+          this.append("input.outcome", undefined, input.id, { outcome: "no-reply", reasonCode: input.reasonCode, technical: true });
+        }
+        continue;
+      }
       if (input.outcome !== encounter.outcome || input.reasonCode !== encounter.reasonCode) {
         input.outcome = encounter.outcome;
         input.reasonCode = encounter.reasonCode;

@@ -30,6 +30,8 @@ export type PatternStep = {
   kind: "token" | "expression" | "silence";
   text: string;
   inputId?: string;
+  /** Every encounter whose words were selected into this step (witness and local). */
+  inputIds?: string[];
   provenance?: { sourceId: string; tokenIndex: number };
   completed?: boolean;
 };
@@ -329,6 +331,7 @@ export class NeutralWordPattern {
       this.deferEncounters("no-compatible-token-path");
       if (continuing && this.state.currentTokens.length) {
         const inputId = this.state.inputId;
+        const inputIds = [...this.state.currentUsedIds];
         const text = render(this.state.currentTokens);
         this.complete();
         return {
@@ -336,6 +339,7 @@ export class NeutralWordPattern {
           text,
           completed: true,
           ...(inputId ? { inputId } : {}),
+          ...(inputIds.length ? { inputIds } : {}),
         };
       }
       return { kind: "silence", text: "", completed: false };
@@ -378,6 +382,7 @@ export class NeutralWordPattern {
     };
     const inputId = this.state.inputId;
     if (this.mode === "observed-transitions" && TERMINAL.test(choice.token.text) && !choice.token.isWord) {
+      const inputIds = [...this.state.currentUsedIds];
       const text = render(this.state.currentTokens);
       this.complete();
       return {
@@ -386,6 +391,7 @@ export class NeutralWordPattern {
         provenance,
         completed: true,
         ...(inputId ? { inputId } : {}),
+        ...(inputIds.length ? { inputIds } : {}),
       };
     }
     return {
@@ -429,8 +435,9 @@ export class NeutralWordPattern {
     if (!this.state.active || !this.state.currentTokens.length) return undefined;
     const text = render(this.state.currentTokens);
     const inputId = this.state.inputId;
+    const inputIds = [...this.state.currentUsedIds];
     this.complete();
-    return { kind: "expression", text, completed: true, ...(inputId ? { inputId } : {}) };
+    return { kind: "expression", text, completed: true, ...(inputId ? { inputId } : {}), ...(inputIds.length ? { inputIds } : {}) };
   }
 
   /** Explicit selected focus/revision action. Seed one shared word from the
