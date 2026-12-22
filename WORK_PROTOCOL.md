@@ -72,7 +72,7 @@ Use these words with exactly these meanings in PRs, the ledger, and messages to 
 
 ## Known live-API tests
 
-`server/oracle-sendMessage.test.ts` calls the live OpenAI API. The send path uses `invokeLLM` (`server/_core/llm.ts`), which falls back to the platform key when no explicit OpenAI key is given. In this sandbox that means the built-in `OPENAI_API_KEY`/`OPENAI_API_BASE` already present in the environment. CI excludes the test on purpose (no secrets in CI, deterministic runs). If it is changed so it can run against a mock, remove the exclusion in the same PR.
+`server/oracle-sendMessage.test.ts` calls the live OpenAI API. The send path uses `invokeLLM` (`server/_core/llm.ts`), which reads `BUILT_IN_FORGE_API_KEY` (and optional `BUILT_IN_FORGE_API_URL`) from `server/_core/env.ts`. Its "OPENAI_API_KEY is not configured" message is legacy wording; setting `OPENAI_API_KEY` alone does not enable the test. CI excludes the test on purpose (no secrets in CI, deterministic runs). If it is changed so it can run against a mock, remove the exclusion in the same PR.
 
 ## Standing approvals
 
