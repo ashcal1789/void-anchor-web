@@ -46,4 +46,4 @@ jobs:
       # must stay deterministic. It remains runnable locally with a key set.
       # See WORK_PROTOCOL.md, "Known live-API tests".
       - name: Unit tests
-        run: pnpm test -- --exclude server/oracle-sendMessage.test.ts
+        run: pnpm test:ci

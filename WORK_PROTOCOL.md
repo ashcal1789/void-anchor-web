@@ -19,7 +19,7 @@ Every unit of work passes through these gates in order. A gate that is skipped i
 | 0 | **Claim** | The starting commit (`git rev-parse HEAD`), the branch, and `git status` are recorded before any edit. Dirty or untracked state is noted, not "cleaned." |
 | 1 | **Branch** | Work happens on a branch named `work/YYYY-MM-DD-short-slug`. `main` is never edited directly. Never force-push. Never rewrite `main`. |
 | 2 | **Scope** | One milestone. Three statements in writing: what changes, what stays untouched, what remains unknown. Acceptance criteria are named before code is written. |
-| 3 | **Verify** | `pnpm check` and `pnpm test` pass locally (or the failure is explained in the PR). CI (`.github/workflows/ci.yml`) must be green before approval. Manual evidence (screenshots, logs, exported traces) where behavior is visible. |
+| 3 | **Verify** | `pnpm check` and `pnpm test:ci` pass locally (the CI test script; plain `pnpm test` also runs the live-API test) (or the failure is explained in the PR). CI (`.github/workflows/ci.yml`) must be green before approval. Manual evidence (screenshots, logs, exported traces) where behavior is visible. |
 | 4 | **Commit** | Small logical commits. Message format: `type(scope): summary`, then a body with the commands run and their results, and an explicit "not claimed" line. |
 | 5 | **Pull request** | The branch is pushed and a PR opened using the template. Every checkbox in the template is answered honestly. |
 | 6 | **Approval** | **Ash approves. Agents never self-merge.** Approval happens in the PR review. An agent may only merge after an explicit approval comment on that PR. |
