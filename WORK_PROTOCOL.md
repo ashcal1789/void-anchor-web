@@ -17,7 +17,7 @@ Every unit of work passes through these gates in order. A gate that is skipped i
 | Gate | Name | What must be true before moving on |
 |---|---|---|
 | 0 | **Claim** | The starting commit (`git rev-parse HEAD`), the branch, and `git status` are recorded before any edit. Dirty or untracked state is noted, not "cleaned." |
-| 1 | **Branch** | Work happens on a branch named `work/YYYY-MM-DD-short-slug`. `main` is never edited directly. Never force-push. Never rewrite `main`. |
+| 1 | **Branch** | Work happens on a branch named `work/YYYY-MM-DD-short-slug`. `main` is never edited directly. Never rewrite `main`. Never force-push `main`. A pushed `work/` branch may be force-pushed with `--force-with-lease` only when no review has started, and the reason is recorded in the PR; otherwise bring `main` in with a merge commit. |
 | 2 | **Scope** | One milestone. Three statements in writing: what changes, what stays untouched, what remains unknown. Acceptance criteria are named before code is written. |
 | 3 | **Verify** | `pnpm check` and `pnpm test:ci` pass locally (the CI test script; plain `pnpm test` also runs the live-API test) (or the failure is explained in the PR). CI (`.github/workflows/ci.yml`) must be green before approval. Manual evidence (screenshots, logs, exported traces) where behavior is visible. |
 | 4 | **Commit** | Small logical commits. Message format: `type(scope): summary`, then a body with the commands run and their results, and an explicit "not claimed" line. |
@@ -49,7 +49,7 @@ Several agents may work at the same time. The rules do not relax. The practical 
 1. Each agent works from the latest `main`, on its own `work/` branch.
 2. Each agent opens one PR per milestone. Two agents do not share a branch.
 3. A coordinating agent (if one exists) reviews every PR for gate compliance before Ash sees it. The coordinator's review does not replace Ash's approval.
-4. When a branch falls behind `main`, it is rebased or merged forward. Conflicts are resolved by reading both changes. Another agent's work is never discarded to resolve a conflict.
+4. When a branch falls behind `main`, merge `main` into it (a merge commit keeps shared history; see Gate 1 for the narrow force-push exception). Conflicts are resolved by reading both changes. Another agent's work is never discarded to resolve a conflict.
 5. If two PRs touch the same file, the second one to merge is re-verified against the new `main` before it merges. CI on the updated branch is the evidence.
 
 ---
@@ -72,7 +72,7 @@ Use these words with exactly these meanings in PRs, the ledger, and messages to 
 
 ## Known live-API tests
 
-`server/oracle-sendMessage.test.ts` calls the live OpenAI API and needs `OPENAI_API_KEY`. CI excludes it on purpose (no secrets in CI, deterministic runs). It can be run locally with a key. If it is changed so it can run against a mock, remove the exclusion in the same PR.
+`server/oracle-sendMessage.test.ts` calls the live OpenAI API. The send path uses `invokeLLM` (`server/_core/llm.ts`), which falls back to the platform key when no explicit OpenAI key is given. In this sandbox that means the built-in `OPENAI_API_KEY`/`OPENAI_API_BASE` already present in the environment. CI excludes the test on purpose (no secrets in CI, deterministic runs). If it is changed so it can run against a mock, remove the exclusion in the same PR.
 
 ## Standing approvals
 

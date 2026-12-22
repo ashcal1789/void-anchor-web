@@ -10,12 +10,12 @@
 - [ ] **Gate 2 — Scope:** one milestone. *Changes:* … *Stays untouched:* … *Remains unknown:* …
 - [ ] **Gate 3 — Verify:** CI green, and local evidence pasted below
 - [ ] **Gate 4 — Commit:** logical commits with evidence in the message body
-- [ ] **Gate 7 — Record:** ledger / `todo.md` updated
+- [ ] **Gate 7 — Record:** `WORK_LOG.md` entry added
 
 ## Evidence
 
 ```
-<paste commands run and their results: pnpm check, pnpm test, manual checks>
+<paste commands run and their results: pnpm check, pnpm test:ci, manual checks>
 ```
 
 ## Constitution check (Article XVI, condensed)
