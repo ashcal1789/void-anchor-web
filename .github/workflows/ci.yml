@@ -1,0 +1,49 @@
+# Void Anchor — CI gate
+# Runs on every branch push and on every pull request into main.
+# This is the machine check from WORK_PROTOCOL.md Gate 3. It does not merge anything.
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: typecheck + tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm 10.4.1
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm check
+
+      # server/oracle-sendMessage.test.ts calls the live OpenAI API and requires
+      # OPENAI_API_KEY. It is excluded here on purpose: CI holds no secrets and
+      # must stay deterministic. It remains runnable locally with a key set.
+      # See WORK_PROTOCOL.md, "Known live-API tests".
+      - name: Unit tests
+        run: pnpm test -- --exclude server/oracle-sendMessage.test.ts
