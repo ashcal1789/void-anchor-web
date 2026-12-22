@@ -4,6 +4,17 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 
 ---
 
+
+## 2026-12-22 — Lab watch mode + durability plan (PR open)
+
+- **Branch:** `work/2026-12-22-lab-watch-mode` off `main` @ `e9685fd`
+- **Watch mode:** lab tRPC endpoints owner-only (`OWNER_OPEN_ID`) unless `COMPOSITION_LAB_PUBLIC=1`; Lab nav item only when built with `VITE_COMPOSITION_LAB_NAV=1`; non-owner visitors see a short "not open yet" note.
+- **Plan:** `docs/LAB_DURABILITY_PLAN.md` — options A (file, today), B (DB snapshot), C (always-on host), D (health monitor); recommendation A now, then B+D, hold C for Ash's decision.
+- **Stays untouched:** runtime behavior, physics, corpus, schema.
+- **Verified:** `pnpm check` pass; `pnpm test:ci` 22 files / 104 tests pass (2 new privacy tests).
+- **Not done:** env vars not set on hosting from this task (no website binding here). Ash turns the lab on from a task opened on the avoidthinking.art website.
+- **Status:** PR open.
+
 ## 2026-12-22 — Dec 16 composition lab located (read-only finding, not yet restored)
 
 - **Branch:** none (read-only investigation)
@@ -29,4 +40,4 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **One deliberate change from the zip:** the server runtime starts only when `COMPOSITION_LAB=1` is set for the process. Off by default; the page honestly shows "Runtime not running". Read endpoints never start it (unchanged).
 - **Not restored:** `Dockerfile`, `app.config.ts`, `client/public/manus-routes.json`, `assets/` (Manus hosting artifacts, not source); `audits/`, `checkpoints/`, `evidence/` (remain in the zip).
 - **Verified:** `pnpm check` pass; `pnpm test:ci` 21 files / 100 tests pass (52 from main + 48 lab tests).
-- **Status:** PR open. Copilot review (5 findings) triaged in commit `fix(lab)` below: 2,3,5 fixed with tests; 1 mitigated in client; 4 judged intended (let-stand closes a revision opportunity per requirements.md) — not changed.
+- **Status:** approved by Ash, merged 2026-12-22 as `e9685fd` (PR #3). Checkpoint `checkpoint/2026-12-22-composition-lab-restored`. Copilot review (5 findings) triaged in commit `fix(lab)` below: 2,3,5 fixed with tests; 1 mitigated in client; 4 judged intended (let-stand closes a revision opportunity per requirements.md) — not changed.
