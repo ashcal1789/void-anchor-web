@@ -91,6 +91,14 @@ export default function CompositionLab() {
   const inputEvents = events.filter(event => event.inputId === inputId);
   const lastInputOutcome = inputEvents.filter(event => event.kind === "input.outcome").at(-1);
   const inputOutcome = ownInput?.outcome ?? String(lastInputOutcome?.data?.outcome ?? "pending");
+  const privateLab = status.error?.data?.code === "FORBIDDEN";
+  if (privateLab) {
+    return (
+      <div className="mx-auto max-w-2xl px-6 py-16 text-sm text-muted-foreground">
+        This laboratory is not open yet. Nothing is shown here, and no input was offered.
+      </div>
+    );
+  }
   const runtimeLabel = status.isError ? "Connection unavailable" : state?.fault ? "Runtime interrupted" : !state?.running ? "Runtime not running" : state.lastStepAt && Date.now() - state.lastStepAt > 10_000 ? "Progress not recently confirmed" : "Runtime active";
   const latestAction = events.filter(event => event.kind === "action.receipt").at(-1);
   const latestDecision = events.filter(event => event.kind === "action.selected").at(-1);
