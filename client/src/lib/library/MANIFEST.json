@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "created": "2026-12-22",
+  "rule": "Library files are hash-locked. A file listed here may only change in a pull request that also updates its sha256 in this manifest, shows the before and after, and is approved by Ash. By default new material is added as new sections; existing sections are not overwritten.",
+  "identificationMethod": "Best-effort identification from sampling sentences and word lists inside each file. Not verified against the original books. Marked 'unknown' where the evidence is not clear.",
+  "clockNote": "Commit dates are recorded exactly as git records them. They are roughly one year earlier than the file timestamps inside the project archives (2026-12-16/17). The offset is unexplained and is not resolved by this manifest.",
+  "curationNote": "Ash, 2026-12-22 (human-authored, recorded as stated): the collections were always meant to be whole. The only intentional trims were Tesla's technical writings (cropped) and Twain (cropped because of his frequent use of a racial slur). For any author who was prolific, Ash picked representative major works so that no single historical voice would be weighted too heavily. This rationale is not recorded in any commit or script; the harvest script's set()[:500] cut is the closest mechanical trace of it. The manifest's descriptions of that cut as 'arbitrary' describe the code only, not the intent behind it.",
+  "live": {
+    "file": "client/src/lib/dna_final.json",
+    "sha256": "e7c3c6ae805b9ba4286c51eab8154b7a0b01cdcfd385e6893aabad18b2ee9fec",
+    "importedBy": [
+      "server/local-composition-runtime.ts",
+      "client/src/lib/chaos-engine.ts",
+      "client/src/lib/chaos-engine-liberated.ts"
+    ],
+    "note": "This is the corpus the running engines use today. This restoration does not change it."
+  },
+  "versions": [
+    {
+      "label": "v8.7 — Biological Oracle (Body_1/2/3)",
+      "commit": "76f8b10f4e91f2559fd01da43c78503d54ca9572",
+      "commitDate": "2025-12-20 05:40:18 -0500",
+      "commitMessage": "Checkpoint: Implemented Biological Oracle v8.7: Autonomous timing, Grammar Forge (Mad Libs), and single 'Shed' interaction.",
+      "originalPath": "client/src/lib/dna.json",
+      "file": "client/src/lib/library/archive/v8.7-76f8b10-bodies-1-3.json",
+      "sha256": "40b37ff7d99d333636aa4b327fc860441f20d02b7f5452fc4bc6667405588520",
+      "sections": {
+        "Body_1": "Jules Verne, Twenty Thousand Leagues Under the Seas (Ned Land, Captain Nemo).",
+        "Body_2": "Marcus Aurelius, Meditations (George Long translation; Theophrastus footnote).",
+        "Body_3": "Mark Twain, The Adventures of Tom Sawyer."
+      }
+    },
+    {
+      "label": "v8.8 — Whimsical DNA injection (Body_1/2/3)",
+      "commit": "f3eae67807dc9b28903a71e128c6fb0d599cdea4",
+      "commitDate": "2025-12-20 06:11:29 -0500",
+      "commitMessage": "Checkpoint: Implemented v8.8: Whimsical DNA injection (Carroll/Lear), Hold/Pause feature, and Tower Moment chaos logic.",
+      "originalPath": "client/src/lib/dna.json",
+      "file": "client/src/lib/library/archive/v8.8-f3eae67-bodies-1-3.json",
+      "sha256": "5e703f8c0f4105efad3067a24f6dd78aa3f1d6ef1f89e39a2ccb645f915805a3",
+      "sections": {
+        "Body_1": "Jules Verne, Twenty Thousand Leagues Under the Seas (Ned Land).",
+        "Body_2": "Marcus Aurelius, Meditations.",
+        "Body_3": "Mark Twain, The Adventures of Tom Sawyer."
+      },
+      "unknown": "The commit message mentions a Carroll/Lear injection. No Carroll or Lear text was found inside this corpus file; it may have been injected elsewhere in the engine. Unverified."
+    },
+    {
+      "label": "Oracle 2.0 — 'DNA Purge' (Pole_A/B/C)",
+      "commit": "c49b150ba1804f0387294f38ad84630816ade4aa",
+      "commitDate": "2025-12-22 05:57:09 -0500",
+      "commitMessage": "Checkpoint: Implemented Oracle 2.0: DNA Purge (Tesla/Dostoevsky/Wilde), Tigra Role-Swap Engine, and UI Overhaul (Pulse Input).",
+      "originalPath": "client/src/lib/dna.json",
+      "file": "client/src/lib/dna.json",
+      "sha256": "ec516ee850d71ae2c2ba5b4c10ebadf26b654e070d18d1c49fbec0d4af28d189",
+      "sections": {
+        "Pole_A": "Likely Nikola Tesla (the Forbes unipolar dynamo).",
+        "Pole_B": "Likely Fyodor Dostoevsky ('God knows why I did not go away.').",
+        "Pole_C": "Likely Oscar Wilde ('That may be. That does not seem to me to be a grave objection.')."
+      },
+      "note": "This version replaced Verne, Aurelius and Twain from v8.7/v8.8. The Oracle Final harvest script listed Verne and Wilde among its sources, but sentence sampling of the live file found Wilde only; whether Verne survived the 500-sentence cap is unverified."
+    },
+    {
+      "label": "Oracle Final (Pole_A/B/C/Subconscious) — live",
+      "commit": "182ceed1e07a02f4d6796b52ee7ab250b012ace3",
+      "commitDate": "2025-12-23 06:43:25 -0500",
+      "commitMessage": "Oracle Final: Genetic Architecture with Infusions, Paradox Pulse, and Fractal Archive",
+      "originalPath": "client/src/lib/dna_final.json",
+      "file": "client/src/lib/dna_final.json",
+      "sha256": "e7c3c6ae805b9ba4286c51eab8154b7a0b01cdcfd385e6893aabad18b2ee9fec",
+      "sections": {
+        "Pole_A": "Likely Nikola Tesla, electrical experiments ('rate of change of potential of the currents').",
+        "Pole_B": "Likely Fyodor Dostoevsky, Notes from Underground.",
+        "Pole_C": "Likely Emily Dickinson, poems.",
+        "Subconscious": "Likely Oscar Wilde, The Importance of Being Earnest (Lady Bracknell, Miss Prism)."
+      },
+      "unknown": "The harvest script harvest_final.py (commit 182ceed) lists Tesla, Da Vinci notebooks, Notes from Underground, Nietzsche's Antichrist, the Tao Te Ching, Plato's Republic, Dickinson, Mencken's The American Language, Wilde and Verne. Its comments also name George Carlin, Joni Mitchell, Sherman-Palladino and Tom Robbins as intended influences; those authors' texts were not fetched. The script keeps the first 500 sentences per section from a set() of all fetched text, so some listed sources may be partly or entirely absent. Which listed sources actually survived is unverified. No actual text by George Carlin, P. G. Wodehouse, Shel Silverstein, Joni Mitchell, or Thomas Hardy has been found anywhere in this repository's history or archives."
+    }
+  ]
+}
