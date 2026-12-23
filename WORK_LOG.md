@@ -52,3 +52,9 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **Status:** approved by Ash (conversation 2026-12-22 19:42 PT, recorded on the PR); merged as `27e60b6`. Checkpoint tag `checkpoint/2026-12-22-library-history-restored` pushed.
 - **Unknown:** which harvest-script sources survived its 500-sentence cap; where actual texts by Carlin, Wodehouse, Silverstein, Mitchell, or Hardy exist (none found in repo, history, or archives).
 - **Merged:** PR #5 (lab watch mode) merged as `b1d66f9`; see its entry above.
+
+## 2026-12-22 — Lab watch mode, docs-only standing approval (merged)
+
+- **PR #5** merged as `b1d66f9` after merging `main` into the branch (WORK_LOG conflict kept both entries; `pnpm test:ci` 23 files / 107 tests). Tag `checkpoint/2026-12-22-lab-watch-mode` re-pointed to `b1d66f9`. Live enabling of watch mode is still a separate deployment step (not done).
+- **PR #8** merged as `9b7ffab`: adopted the standing approval for Markdown-only PRs.
+- **This entry:** merged under that standing approval (CI green; Markdown only).
