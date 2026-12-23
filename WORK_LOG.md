@@ -41,3 +41,14 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **Not restored:** `Dockerfile`, `app.config.ts`, `client/public/manus-routes.json`, `assets/` (Manus hosting artifacts, not source); `audits/`, `checkpoints/`, `evidence/` (remain in the zip).
 - **Verified:** `pnpm check` pass; `pnpm test:ci` 21 files / 100 tests pass (52 from main + 48 lab tests).
 - **Status:** approved by Ash, merged 2026-12-22 as `e9685fd` (PR #3). Checkpoint `checkpoint/2026-12-22-composition-lab-restored`. Copilot review (5 findings) triaged in commit `fix(lab)` below: 2,3,5 fixed with tests; 1 mitigated in client; 4 judged intended (let-stand closes a revision opportunity per requirements.md) — not changed.
+- **Status:** PR open. Copilot review (5 findings) triaged in commit `fix(lab)` below: 2,3,5 fixed with tests; 1 mitigated in client; 4 judged intended (let-stand closes a revision opportunity per requirements.md) — not changed.
+
+## 2026-12-22 — Library history restored (merged)
+
+- **Branch:** `work/2026-12-22-library-restore` off `main` @ `e9685fd`
+- **Adds:** `client/src/lib/library/archive/v8.7-76f8b10-bodies-1-3.json` and `v8.8-f3eae67-bodies-1-3.json` (verbatim from those commits), `client/src/lib/library/MANIFEST.json` (all four versions: commit, date, hashes, best-effort source identification, Ash's curation rationale as Ash stated it), `client/src/lib/library/README.md`, `server/library-preservation.test.ts` (read-only hash lock).
+- **Stays untouched:** `client/src/lib/dna.json`, `client/src/lib/dna_final.json` (the live corpus), all runtime code, Home, Field, Lab.
+- **Verified:** `pnpm check` pass; `pnpm test:ci` 22 files / 105 tests pass; CI green on PR #6.
+- **Status:** approved by Ash (conversation 2026-12-22 19:42 PT, recorded on the PR); merged as `27e60b6`. Checkpoint tag `checkpoint/2026-12-22-library-history-restored` pushed.
+- **Unknown:** which harvest-script sources survived its 500-sentence cap; where actual texts by Carlin, Wodehouse, Silverstein, Mitchell, or Hardy exist (none found in repo, history, or archives).
+- **Still open:** PR #5 (lab watch mode), CI green, awaiting Ash's approval.
