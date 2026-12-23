@@ -5,7 +5,7 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 ---
 
 
-## 2026-12-22 — Lab watch mode + durability plan (PR open)
+## 2026-12-22 — Lab watch mode + durability plan (merged)
 
 - **Branch:** `work/2026-12-22-lab-watch-mode` off `main` @ `e9685fd`
 - **Watch mode:** lab tRPC endpoints owner-only (`OWNER_OPEN_ID`) unless `COMPOSITION_LAB_PUBLIC=1`; Lab nav item only when built with `VITE_COMPOSITION_LAB_NAV=1`; non-owner visitors see a short "not open yet" note.
@@ -13,7 +13,7 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **Stays untouched:** runtime behavior, physics, corpus, schema.
 - **Verified:** `pnpm check` pass; `pnpm test:ci` 22 files / 104 tests pass (2 new privacy tests).
 - **Not done:** env vars not set on hosting from this task (no website binding here). Ash turns the lab on from a task opened on the avoidthinking.art website.
-- **Status:** PR open.
+- **Status:** approved by Ash (conversation 2026-12-22 19:50 PT, recorded on the PR); merged as `b1d66f9` after merging current `main` into the branch (WORK_LOG conflict resolved by keeping both entries; `pnpm test:ci` 23 files / 107 tests). Checkpoint tag `checkpoint/2026-12-22-lab-watch-mode` pushed. Live enabling of watch mode is a separate deployment step (not done).
 
 ## 2026-12-22 — Dec 16 composition lab located (read-only finding, not yet restored)
 
@@ -51,4 +51,4 @@ One entry per merged milestone (Gate 7 of `WORK_PROTOCOL.md`). Newest first. Sta
 - **Verified:** `pnpm check` pass; `pnpm test:ci` 22 files / 105 tests pass; CI green on PR #6.
 - **Status:** approved by Ash (conversation 2026-12-22 19:42 PT, recorded on the PR); merged as `27e60b6`. Checkpoint tag `checkpoint/2026-12-22-library-history-restored` pushed.
 - **Unknown:** which harvest-script sources survived its 500-sentence cap; where actual texts by Carlin, Wodehouse, Silverstein, Mitchell, or Hardy exist (none found in repo, history, or archives).
-- **Still open:** PR #5 (lab watch mode), CI green, awaiting Ash's approval.
+- **Merged:** PR #5 (lab watch mode) merged as `b1d66f9`; see its entry above.
