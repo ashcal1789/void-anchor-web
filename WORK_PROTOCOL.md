@@ -77,11 +77,9 @@ Use these words with exactly these meanings in PRs, the ledger, and messages to 
 ## Standing approvals
 
 <!-- Ash records standing approvals here, with date. -->
-_None yet._
+**Adopted:**
 
-**Proposed (pending Ash's approval of this PR):**
-
-- **2026-12-22 — Docs-only merges.** Manus may merge a PR without asking when every changed file is Markdown (`*.md`), for example `WORK_LOG.md` ledger entries and protocol wording. Conditions: CI is green; no code, corpus JSON, configuration, workflow, or deployment file is touched; the merge comment records that the standing approval was used. Anything else still needs one approval per PR. Proposed by Ash in conversation on 2026-12-22 ("you have like the approval to push it please"), after noting that per-entry approvals had become too frequent.
+- **2026-12-22 — Docs-only merges.** Manus may merge a PR without asking when every changed file is Markdown (`*.md`), for example `WORK_LOG.md` ledger entries and protocol wording. Conditions: CI is green; no code, corpus JSON, configuration, workflow, or deployment file is touched; the merge comment records that the standing approval was used. Anything else still needs one approval per PR. Requested by Ash in conversation on 2026-12-22 ("you have like the approval to push it please"), after noting that per-entry approvals had become too frequent.
 
 ## Adoption record
 
